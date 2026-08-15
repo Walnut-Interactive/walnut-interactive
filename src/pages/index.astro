@@ -8,42 +8,79 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image="/images/faunaville-logo.png" />
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<section class="hero" id="home">
+				<div class="hero-glow" aria-hidden="true"></div>
+				<div class="hero-copy">
+					<p class="eyebrow">The first title from Walnut Interactive</p>
+					<img class="faunaville-logo" src="/images/faunaville-logo.png" alt="Faunaville" width="1481" height="855" />
+					<h1>A cozy farm. A loyal animal team. An adventure all your own.</h1>
+					<p class="hero-intro">Build a life alongside the animals of Faunaville in a cozy fantasy RPG filled with farming, cooking, fishing, exploration, and turn-based battles.</p>
+					<div class="hero-actions" aria-label="Release information">
+						<a class="button primary" href="#release">Demo coming October 2026</a>
+						<a class="button secondary" href="#gameplay">Explore the game</a>
+					</div>
+				</div>
+				<div class="release-card" id="release">
+					<p class="release-label">Coming to Steam</p>
+					<div class="release-row">
+						<div><span>Play the demo</span><strong>October 2026</strong></div>
+						<div><span>Full game launch</span><strong>December 2026</strong></div>
+					</div>
+					<p class="release-note">Meet the animals, tend your farm, and begin your adventure this fall.</p>
+				</div>
+			</section>
+
+			<section class="intro-section" id="faunaville">
+				<div class="section-heading">
+					<p class="eyebrow">Welcome to Faunaville</p>
+					<h2>Make a home with your favorite animals</h2>
+					<p>Faunaville brings the relaxed rhythm of farm life together with the party-building and discovery of a classic RPG. Grow crops, care for animals, cook hearty meals, and venture beyond the farm with a companion at your side.</p>
+				</div>
+				<div class="feature-grid">
+					<article><span class="feature-number">01</span><h3>Grow your farm</h3><p>Plant seasonal crops, harvest ingredients, improve your buildings, and shape the farm at your own pace.</p></article>
+					<article><span class="feature-number">02</span><h3>Bond with animals</h3><p>Feed, groom, train, and adventure with a growing cast of animal companions—each with its own strengths.</p></article>
+					<article><span class="feature-number">03</span><h3>Explore and battle</h3><p>Discover new areas, gather resources, and build an animal team for approachable turn-based encounters.</p></article>
+				</div>
+			</section>
+
+			<section class="gameplay-section" id="gameplay">
+				<div class="section-heading light">
+					<p class="eyebrow">Life beyond the barn</p>
+					<h2>Farm life with an adventurous side</h2>
+					<p>There is always something worth tending, discovering, or befriending.</p>
+				</div>
+				<div class="gallery">
+					<figure class="gallery-wide">
+						<img src="/images/pet-animal.png" alt="The player caring for a cow while a beagle companion watches" loading="lazy" />
+						<figcaption><strong>Care for your animals</strong><span>Build bonds through everyday farm life.</span></figcaption>
+					</figure>
+					<figure>
+						<img src="/images/garden-harvest.png" alt="A thriving Faunaville garden ready for harvest" loading="lazy" />
+						<figcaption><strong>Grow something special</strong><span>Turn a few plots into a flourishing garden.</span></figcaption>
+					</figure>
+					<figure>
+						<img src="/images/fox-bite.png" alt="A fox attacks the player and beagle companion in a forest battle" loading="lazy" />
+						<figcaption><strong>Adventure together</strong><span>Face the wilds with an animal companion.</span></figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<section class="news-section" id="news">
+				<div class="news-card">
+					<div><p class="eyebrow">Development update</p><h2>The road to Faunaville begins this October</h2><p>The first public demo is planned for October 2026, followed by the full Steam release in December. More screenshots, features, and development updates are on the way.</p></div>
+					<img src="/images/walnut-icon.png" alt="Walnut Interactive controller emblem" loading="lazy" />
+				</div>
+			</section>
+
+			<section class="studio-section" id="about">
+				<img src="/images/walnut-banner.png" alt="Walnut Interactive" />
+				<div><p class="eyebrow">Independent game studio</p><h2>Games made by gamers.</h2><p>Walnut Interactive is an independent game studio focused on inviting worlds, memorable companions, and games made with the player experience at heart.</p></div>
+			</section>
 		</main>
 		<Footer />
 	</body>
