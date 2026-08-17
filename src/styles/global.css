@@ -106,7 +106,7 @@ a { transition: color 160ms ease, background 160ms ease, transform 160ms ease; }
 .faunaville-logo {
 	display: block;
 	width: min(700px, 100%);
-	margin: -3rem 0 -1.6rem;
+	margin: -3rem 0 0.75rem;
 	filter: drop-shadow(0 24px 22px rgba(75, 46, 19, 0.16));
 }
 .hero-intro { max-width: 720px; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.28rem); }
@@ -147,21 +147,15 @@ a { transition: color 160ms ease, background 160ms ease, transform 160ms ease; }
 .release-row strong { color: var(--brown); font-size: clamp(1.4rem, 2.5vw, 2rem); }
 .release-note { margin: 1.4rem 0 0; color: var(--muted); font-size: 0.95rem; }
 
-.intro-section, .gameplay-section, .news-section, .studio-section { padding: clamp(4.5rem, 9vw, 9rem) clamp(1.25rem, 7vw, 8rem); }
+.gameplay-section, .news-section, .studio-section { padding: clamp(4.5rem, 9vw, 9rem) clamp(1.25rem, 7vw, 8rem); }
 .section-heading { max-width: 860px; margin-bottom: 3.5rem; }
 .section-heading > p:last-child { max-width: 730px; color: var(--muted); font-size: 1.1rem; }
-.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-.feature-grid article { min-height: 280px; padding: clamp(1.5rem, 3vw, 2.4rem); background: #fffdf8; border: 1px solid rgba(75, 46, 19, 0.13); border-radius: 20px; box-shadow: 0 16px 40px rgba(75, 46, 19, 0.06); }
-.feature-grid article:nth-child(2) { transform: translateY(1.8rem); }
-.feature-grid p { color: var(--muted); }
-.feature-number { display: block; margin-bottom: 3.5rem; color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.13em; }
 
 .gameplay-section { background: var(--green); color: white; }
 .section-heading.light h2, .section-heading.light .eyebrow { color: var(--cream); }
 .section-heading.light > p:last-child { color: rgba(255, 255, 255, 0.7); }
-.gallery { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.2rem; }
-.gallery figure { position: relative; overflow: hidden; min-height: 320px; margin: 0; background: #243215; border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 22px; }
-.gallery-wide { grid-row: span 2; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.gallery figure { position: relative; overflow: hidden; aspect-ratio: 16 / 10; min-height: 0; margin: 0; background: #243215; border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 22px; }
 .gallery img { width: 100%; height: 100%; min-height: inherit; object-fit: cover; transition: transform 500ms ease; }
 .gallery figure:hover img { transform: scale(1.025); }
 .gallery figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 2.8rem 1.5rem 1.3rem; background: linear-gradient(transparent, rgba(24, 24, 12, 0.88)); }
@@ -184,13 +178,6 @@ a { transition: color 160ms ease, background 160ms ease, transform 160ms ease; }
 	.hero { grid-template-columns: 1fr; }
 	.release-card { max-width: 720px; }
 	.release-row { grid-template-columns: 1fr 1fr; }
-	.feature-grid { grid-template-columns: 1fr; }
-	.feature-grid article { min-height: 0; }
-	.feature-grid article:nth-child(2) { transform: none; }
-	.feature-number { margin-bottom: 1.6rem; }
-	.gallery { grid-template-columns: 1fr; }
-	.gallery-wide { grid-row: auto; }
-	.gallery figure { min-height: 420px; }
 	.studio-section { grid-template-columns: 1fr; }
 	.studio-section > img { max-width: 680px; }
 }
@@ -198,9 +185,9 @@ a { transition: color 160ms ease, background 160ms ease, transform 160ms ease; }
 @media (max-width: 680px) {
 	html { scroll-padding-top: 20px; }
 	.hero { min-height: auto; padding-top: 3.5rem; }
-	.faunaville-logo { margin: -1.8rem 0 -0.6rem; }
+	.faunaville-logo { margin: -1.8rem 0 0.65rem; }
 	.release-row { grid-template-columns: 1fr; }
-	.gallery figure { min-height: 260px; }
+	.gallery { grid-template-columns: 1fr; }
 	.news-card { grid-template-columns: 1fr; }
 	.news-card img { width: 180px; margin: auto; }
 }
