@@ -1,90 +1,183 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
----
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
+const steam = 'https://store.steampowered.com/app/5534600/Faunaville/';
+const release = { date: '2026-12-15', label: 'December 15, 2026' };
+const art = '/images/faunaville-launch';
+const screenshots = [
+    {
+        title: 'Care for your animals',
+        file: 'animal-care',
+        alt: 'A farmer brushes Petal the pig beside the barn as heart effects appear.',
+        description: 'Feed and groom your animals, deepen your bonds, and learn new abilities from them.',
+    },
+    {
+        title: 'Battle with your buddy',
+        file: 'fox-bite',
+        alt: 'A fox lunges at the player and their beagle in a turn-based forest battle.',
+        description: 'Choose an animal buddy and bring their unique attacks, healing, or support into turn-based battles.',
+        original: '/images/fox-bite.webp',
+    },
+    {
+        title: 'Grow your farm',
+        file: 'farming',
+        alt: 'A farmer and her horse stand among rows of ripe crops.',
+        description: 'Grow crops to cook, sell, or share with the townsfolk. Expand your garden and make room for more animals.',
+    },
+    {
+        title: 'Explore the wilds',
+        file: 'exploring',
+        alt: 'A farmer mines ore in a cavern with a duck companion nearby.',
+        description: 'Bring your buddy into forests and caves to find treasure and gather materials for the farm.',
+    },
+    {
+        title: 'Cook with your harvest',
+        file: 'cooking',
+        alt: 'A farmer learns nine recipes in the farmhouse kitchen while a beagle looks on.',
+        description: 'Turn your crops and animal products into meals to bring on your next adventure.',
+    },
+    {
+        title: 'Upgrade your gear',
+        file: 'tool-upgrades',
+        alt: 'The tool upgrade menu is open in a Faunaville shop.',
+        description: 'Put the materials you gather to work by improving the tools you use on and off the farm.',
+        original: '/images/tool-upgrades.webp',
+    },
+    {
+        title: 'Get to know the town',
+        file: 'town',
+        alt: 'The player speaks with a Faunaville resident near the lake.',
+        description: 'Visit local shops, meet the townsfolk, and help out with their requests.',
+        original: '/images/town.webp',
+    },
+    {
+        title: 'Cast a line',
+        file: 'fishing',
+        alt: 'A farmer and her beagle fish beside a pond dotted with lily pads.',
+        description: 'Take a break by the water and see what you can reel in.',
+    },
+];
+---
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image="/images/faunaville-logo.png" />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section class="hero" id="home">
-				<div class="hero-glow" aria-hidden="true"></div>
-				<div class="hero-copy">
-					<p class="eyebrow">The first title from Walnut Interactive</p>
-					<img class="faunaville-logo" src="/images/Faunaville%20Banner%20x800.png" alt="Faunaville"/>
-					<h1>A cozy farm. A loyal animal team. An adventure all your own.</h1>
-					<p class="hero-intro">Build a life alongside the animals of Faunaville in a cozy fantasy RPG filled with farming, cooking, fishing, exploration, and turn-based battles.</p>
-					<div class="hero-actions" aria-label="Release information">
-						<a class="button primary" href="#release">Demo coming October 2026</a>
-						<a class="button secondary" href="#gameplay">Explore the game</a>
-					</div>
-				</div>
-				<div class="release-card" id="release">
-					<p class="release-label">Coming to Steam</p>
-					<div class="release-row">
-						<div><span>Play the demo</span><strong>October 2026</strong></div>
-						<div><span>Full game launch</span><strong>December 2026</strong></div>
-					</div>
-					<p class="release-note">Meet the animals, tend your farm, and begin your adventure this fall.</p>
-				</div>
-			</section>
+    <head>
+        <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image={`${art}/faunaville.webp`} />
+    </head>
+    <body id="top">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <header class="site-header">
+            <div class="shell header-inner">
+                <a class="wordmark" href="#top">
+                    <img src={`${art}/walnut-emblem.webp`} width="46" height="46" alt="" />
+                    <span>Walnut <small>Interactive</small></span>
+                </a>
+                <nav aria-label="Main navigation">
+                    <a class="nav-gameplay" href="#gameplay">Gameplay</a>
+                    <a class="button button-outline" href={steam}>Steam Store</a>
+                </nav>
+            </div>
+        </header>
 
-			<section class="gameplay-section" id="gameplay">
-				<div class="section-heading light">
-					<p class="eyebrow">Welcome to Faunaville</p>
-					<h2>Build a life alongside your favorite animals</h2>
-					<p>Settle into the relaxed rhythm of farm life, bond with animal companions, and discover the adventure waiting beyond the barn.</p>
-				</div>
-				<div class="gallery">
-					<figure>
-						<img src="/images/garden-harvest.webp" alt="A thriving Faunaville garden ready for harvest" loading="lazy" />
-						<figcaption><strong>Grow</strong><span>Plant crops, harvest ingredients, and turn a few plots into a flourishing garden.</span></figcaption>
-					</figure>
-					<figure>
-						<img src="/images/pet-animal.webp" alt="The player caring for a cow while a beagle companion watches" loading="lazy" />
-						<figcaption><strong>Animal care</strong><span>Feed, groom, train, and build lasting bonds with your animals.</span></figcaption>
-					</figure>
-					<figure>
-						<img src="/images/fox-bite.webp" alt="A fox attacks the player and beagle companion in a forest battle" loading="lazy" />
-						<figcaption><strong>Explore</strong><span>Gather resources and face turn-based encounters with an animal companion.</span></figcaption>
-					</figure>
-					<figure>
-						<img src="/images/cook.webp" alt="The player finishes cooking toast and jam" loading="lazy" />
-						<figcaption><strong>Cook</strong><span>Transform farm-fresh ingredients into hearty recipes and culinary progress.</span></figcaption>
-					</figure>
-					<figure>
-						<img src="/images/tool-upgrades.webp" alt="The Faunaville tool upgrade menu inside the hardware shop" loading="lazy" />
-						<figcaption><strong>Upgrade your gear</strong><span>Improve your tools with resources collected throughout your journey.</span></figcaption>
-					</figure>
-					<figure>
-						<img src="/images/town.webp" alt="The player talks with a resident near the lake" loading="lazy" />
-						<figcaption><strong>Town</strong><span>Meet the people of Faunaville and uncover the stories that bring it to life.</span></figcaption>
-					</figure>
-					<figure>
-						<img src="/images/fishing.webp" alt="The player and beagle companion fish beside the lake" loading="lazy" />
-						<figcaption><strong>Fish</strong><span>Cast a line, master the catch, and discover what is hiding beneath the water.</span></figcaption>
-					</figure>
-				</div>
-			</section>
+        <main id="main">
+            <section class="hero" aria-labelledby="game-title">
+                <div class="shell hero-inner">
+                    <div class="hero-copy">
+                        <p class="release-date">Steam release <span aria-hidden="true">·</span> <time datetime={release.date}>{release.label}</time></p>
+                        <h1 id="game-title">Faunaville</h1>
+                        <p class="hero-tagline">A cozy farming RPG<br class="hero-break" /> with animals at its heart.</p>
+                        <p class="hero-summary">Raise and care for animals, grow a farm of your own, and choose a buddy to join you in turn-based battles.</p>
+                        <a class="button button-gold" href={steam} data-wishlist-until={`${release.date}T00:00:00-06:00`}>View on Steam</a>
+                    </div>
+                    <div class="hero-art">
+                        <img src={`${art}/faunaville.webp`} alt="Faunaville illustrated cover with a farmer brushing a cow, a cat, and a beagle on a sunny farm." width="920" height="430" fetchpriority="high" />
+                    </div>
+                </div>
+                <div class="shell hero-note">
+                    <strong>Play at your own pace.</strong>
+                    <span>Farm, fish, and explore without a ticking day clock or a daily stamina bar.</span>
+                </div>
+            </section>
 
-			<section class="news-section" id="news">
-				<div class="news-card">
-					<div><p class="eyebrow">Development update</p><h2>The road to Faunaville begins this October</h2><p>The first public demo is planned for October 2026, followed by the full Steam release in December. More screenshots, features, and development updates are on the way.</p></div>
-					<img src="/images/walnut-icon.png" alt="Walnut Interactive controller emblem" loading="lazy" />
-				</div>
-			</section>
+            <section class="gameplay" id="gameplay" aria-labelledby="gameplay-title">
+                <div class="shell">
+                    <h2 id="gameplay-title">Life in Faunaville</h2>
+                    <div class="gallery">
+                        {screenshots.map(({ title, file, alt, description, original }) => (
+                            <figure class="shot">
+                                <a class="shot-link" href={original ?? `${art}/${file}.webp`} aria-label={`Enlarge screenshot: ${title}`} data-shot={title}>
+                                    <img src={`${art}/${file}-preview.webp`} alt={alt} width="720" height="405" loading="lazy" decoding="async" />
+                                    <span class="expand-icon" aria-hidden="true">⤢</span>
+                                </a>
+                                <figcaption>
+                                    <h3>{title}</h3>
+                                    <p>{description}</p>
+                                </figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
-			<section class="studio-section" id="about">
-				<img src="/images/walnut-banner.png" alt="Walnut Interactive" />
-				<div><p class="eyebrow">Independent game studio</p><h2>Games made by gamers.</h2><p>Walnut Interactive is an independent game studio focused on inviting worlds, memorable companions, and games made with the player experience at heart.</p></div>
-			</section>
-		</main>
-		<Footer />
-	</body>
+            <section class="launch" aria-labelledby="launch-title">
+                <div class="shell launch-inner">
+                    <div>
+                        <h2 id="launch-title">Faunaville on Steam</h2>
+                        <p>Windows PC <span aria-hidden="true">·</span> <time datetime={release.date}>{release.label}</time></p>
+                    </div>
+                    <a class="button button-gold" href={steam} data-wishlist-until={`${release.date}T00:00:00-06:00`}>View on Steam</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="studio">
+            <div class="shell studio-inner">
+                <img src={`${art}/walnut-banner.webp`} alt="Walnut Interactive" width="1600" height="600" loading="lazy" />
+                <div>
+                    <p class="motto">Games made by gamers.</p>
+                    <p class="copyright">© 2026 Walnut Interactive LLC</p>
+                </div>
+                <a href="mailto:contact@walnutinteractive.com">Contact</a>
+            </div>
+        </footer>
+
+        <dialog class="lightbox" aria-labelledby="shot-title">
+            <div class="lightbox-toolbar">
+                <h2 id="shot-title"></h2>
+                <form method="dialog"><button class="button button-outline" autofocus>Close</button></form>
+            </div>
+            <img width="1920" height="1080" alt="" />
+        </dialog>
+
+        <script>
+            for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-wishlist-until]')) {
+                if (Date.now() < Date.parse(link.dataset.wishlistUntil ?? '')) {
+                    link.textContent = 'Wishlist on Steam';
+                }
+            }
+
+            const lightbox = document.querySelector<HTMLDialogElement>('.lightbox');
+            const image = lightbox?.querySelector('img');
+            const title = lightbox?.querySelector('h2');
+
+            if (lightbox && image && title && typeof lightbox.showModal === 'function') {
+                for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-shot]')) {
+                    link.addEventListener('click', (event) => {
+                        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+                        event.preventDefault();
+                        title.textContent = link.dataset.shot ?? '';
+                        image.alt = link.querySelector('img')?.alt ?? '';
+                        image.src = link.href;
+                        lightbox.showModal();
+                    });
+                }
+
+                lightbox.addEventListener('click', (event) => {
+                    if (event.target === lightbox) lightbox.close();
+                });
+                lightbox.addEventListener('close', () => image.removeAttribute('src'));
+            }
+        </script>
+    </body>
 </html>
