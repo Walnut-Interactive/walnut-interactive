@@ -38,8 +38,12 @@ select{background:white}fieldset{border:0;padding:0;margin:0;min-width:0}button:
 <h3>Share your honest experience</h3>
 <p>There’s no obligation to post. If you do, tell your audience about the free copy and commission. We never ask for a positive review.</p>
 <h3>Earn on tracked sales</h3>
-<p>Earn $2 at full price and at least $1 even during deep discounts. This is commission only, with no guaranteed fee. Steam can miss purchases, including delayed or cross-app sales. Monthly payouts are subject to a balance threshold. You’ll see the full terms before joining.</p>
-</section>
+<p>Earn $2 at full price and at least $1 even during deep discounts. This is commission only, with no guaranteed fee. Steam can miss purchases, including delayed or cross-app sales. Monthly PayPal payouts start at $10 USD. Smaller balances roll forward. You’ll see the full terms before joining.</p>
+<h3>Verify your channel</h3><p>Choose one method. We’ll email a reference code valid for seven days. You don’t need a public email address.</p>
+<p><b>Channel bio:</b> Temporarily add the code to your About section, then reply to our email. Remove it once we confirm.</p>
+<p><b>Listed email:</b> Apply with the business address shown on your channel and reply from that address with the code.</p>
+<p><b>Facebook:</b> Send the code to <a href="https://www.facebook.com/profile.php?id=61594312787436">Walnut Interactive</a> from a Facebook account publicly linked on your channel.</p>
+<p>We check each channel before approval. Never share a sign-in code or password.</p></section>
 <form id="apply" method="post">
 <h2>Tell us about your channel</h2>
 <p>Use your channel’s public contact email if you have one.</p>
@@ -52,35 +56,18 @@ select{background:white}fieldset{border:0;padding:0;margin:0;min-width:0}button:
 <label for="country">Country</label><input id="country" name="country" required autocomplete="country-name" maxlength="80">
 <label for="about">About your channel (optional)</label><textarea id="about" name="about" rows="3" maxlength="600"></textarea>
 <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
-<small>Formspree processes your application for Walnut Interactive so we can review your channel and contact you. Don’t submit payment details or passwords.</small>
-<button type="submit">Submit application</button></fieldset>
-<p id="status" role="status" tabindex="-1">Applications are currently closed.</p>
+<label for="method">Verification method</label><select required name="method" id="method"><option value="bio">Temporary code in channel bio</option><option value="email">Public business email</option><option value="facebook">Linked Facebook account</option></select>
+<label><input type="checkbox" style="width:auto" required name="owner" value="yes"> I own or am authorized to manage this channel.</label>
+<small>Walnut Interactive uses Google to process and store your application for review and follow-up. Please leave out payment details. Contact us to request deletion.</small>
+<button>Apply for Faunaville</button></fieldset>
+<p id="status">Online form unavailable. Email <a href="mailto:contact@walnutinteractive.com">contact@walnutinteractive.com</a> with your channel and preferred verification method.</p>
 </form></div></main>
-<footer><div class="wrap">Walnut Interactive LLC · Minnesota <a href="mailto:contact@walnutinteractive.com">contact@walnutinteractive.com</a></div></footer>
+<footer><div class="wrap">Walnut Interactive LLC <a href="https://www.youtube.com/@WalnutInteractive">YouTube</a> <a href="https://www.facebook.com/profile.php?id=61594312787436">Facebook</a> <a href="https://www.twitch.tv/walnutinteractive">Twitch</a> <a href="mailto:contact@walnutinteractive.com">Contact</a></div></footer>
 <script>
-const formId="REPLACE_WITH_FORM_ID";
-const form=document.getElementById("apply"), fields=document.getElementById("fields"), notice=document.getElementById("status");
-if (/^[a-zA-Z0-9]+$/.test(formId)) {
- form.action="https://formspree.io/f/"+formId;
- fields.disabled=false;
- notice.textContent="";
- form.onsubmit=async event=>{
-  event.preventDefault();
-  if(fields.disabled)return;
-  const data=new FormData(form);
-  fields.disabled=true;
-  notice.textContent="Sending…";
-  try{
-   const response=await fetch(form.action,{method:"POST",body:data,headers:{Accept:"application/json"}});
-   if(!response.ok)throw Error();
-   fields.hidden=true;
-   form.reset();
-   notice.textContent="Thanks! Your application was submitted. Cody will review your channel and contact you by email. This isn’t approval yet.";
-  }catch{
-   fields.disabled=false;
-   notice.textContent="We couldn’t confirm delivery. Your entries are still here. Try again or contact contact@walnutinteractive.com.";
-  }
-  notice.focus();
- };
+const endpoint="INSERT_EXEC_URL";
+if(endpoint.startsWith("https://script.google.com/macros/s/") && endpoint.endsWith("/exec")){
+ document.querySelector("#apply").action=endpoint;
+ document.querySelector("#fields").disabled=false;
+ document.querySelector("#status").hidden=true;
 }
 </script></html>
