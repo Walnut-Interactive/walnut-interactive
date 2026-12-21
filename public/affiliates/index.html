@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affiliate Program | Walnut Interactive</title>
+<meta name="description" content="Bring a farm buddy along on stream. Apply for a Faunaville Steam key and an individual commission link.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf6e6;color:#193f33;font:17px/1.55 system-ui,sans-serif}
+header,footer,.hero{background:#133e32;color:#fff9e7}
+.wrap{width:min(1080px,90%);margin:auto}nav,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:20px 0;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px}nav a:first-child{font:bold 22px Georgia;text-decoration:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:start;padding:52px 0}
+.hero .grid{align-items:center;border-top:1px solid #ffffff40}
+h1,h2,h3{font:bold 32px/1.1 Georgia,serif;margin:0 0 16px}h1{font-size:clamp(40px,5vw,68px);letter-spacing:-.03em}h3{font-size:23px;margin:26px 0 5px}
+.kicker{font-weight:750;text-transform:uppercase;letter-spacing:.13em;font-size:13px;color:#ffcf73;margin-bottom:14px}
+img{width:100%;border-radius:16px;border:2px solid #efc66a;display:block}
+button,.cta{font:inherit;font-weight:700;display:inline-block;padding:12px 20px;border:0;border-radius:9px;background:#ffce72;color:#12362b;cursor:pointer;text-decoration:none;margin:6px 0}
+form{min-width:0;border:1px solid #ded3b9;background:white;padding:clamp(18px,3vw,36px);border-radius:18px;box-shadow:0 12px 36px #3c311412}
+label{display:block;margin:15px 0 5px;font-weight:650}select,input,textarea{width:100%;padding:11px;font:inherit;color:inherit;border:1px solid #7d948a;border-radius:7px}small{display:block;font-size:14px;margin:9px 0}
+button{background:#16503f;color:white}a:focus-visible,button:focus-visible{outline:4px solid #c47511}
+p{margin:8px 0 16px}a{overflow-wrap:anywhere}#draft{min-height:180px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:26px;padding:32px 0}nav{font-size:15px}}
+select{background:white}fieldset{border:0;padding:0;margin:0;min-width:0}button:disabled{opacity:.6;cursor:default}#status{font-weight:600}#apply{scroll-margin-top:16px}.hero img{box-shadow:0 16px 35px #0003} </style>
+<header><nav class="wrap"><a href="/">Walnut Interactive</a><a href="/Faunaville-Press-Kit.pdf">Press kit</a></nav></header>
+<main><section class="hero"><div class="wrap grid">
+<div><div class="kicker">Walnut Interactive Affiliate Program</div>
+<h1>Who will chat send into battle?</h1>
+<p>Bring a duck into a cave or let a squirrel take on a bear. Share Faunaville with your viewers and earn <strong>$1–$2 USD per qualifying Steam purchase.</strong></p>
+<a class="cta" href="#apply">Apply to be an affiliate</a></div>
+<div><img src="faunaville.png" width="1232" height="706" style="height:auto" alt="Faunaville: a farmer brushing a cow with a cat and dog nearby">
+<p><a href="https://youtu.be/xK9KEYqXmGY">Watch trailer</a> &nbsp; / &nbsp; <a href="https://store.steampowered.com/app/5534600/Faunaville/">Steam · Windows PC</a></p></div>
+</div></section>
+<div class="wrap grid"><section>
+<h2>Small channels welcome</h2>
+<p>I’m Cody, the Minnesota developer behind Faunaville. I spent three years building a farming RPG where the animals you raise can join your adventures. With no stamina bar or ticking clock, there’s time to let your viewers name every last chicken.</p>
+<h3>Try it first</h3>
+<p>Streamers, video creators and gaming community hosts can apply. No follower minimum, fees or exclusivity. I review each application personally. Once you accept the terms, you’ll receive a complimentary Steam key and a personal link.</p>
+<h3>Share your honest experience</h3>
+<p>There’s no obligation to post. If you do, tell your audience about the free copy and commission. We never ask for a positive review.</p>
+<h3>Earn on tracked sales</h3>
+<p>Earn $2 at full price and at least $1 even during deep discounts. This is commission only, with no guaranteed fee. Steam can miss purchases, including delayed or cross-app sales. Monthly payouts are subject to a balance threshold. You’ll see the full terms before joining.</p>
+</section>
+<form id="apply" method="post">
+<h2>Tell us about your channel</h2>
+<p>Use your channel’s public contact email if you have one.</p>
+<fieldset disabled id="fields">
+<label for="who">Name</label><input id="who" name="name" autocomplete="name" required maxlength="80">
+<label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required maxlength="180">
+<label for="platform">Primary platform</label><select name="platform" id="platform" required><option value="">Choose one</option><option>Twitch</option><option>YouTube</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>Discord</option><option>Other</option></select>
+<label for="channel">Channel URL</label><input type="url" id="channel" name="channel" pattern="https://.+" placeholder="https://" required maxlength="400">
+<label for="extra">Additional channel URL (optional)</label><input type="url" id="extra" name="additional" pattern="https://.+" maxlength="400">
+<label for="country">Country</label><input id="country" name="country" required autocomplete="country-name" maxlength="80">
+<label for="about">About your channel (optional)</label><textarea id="about" name="about" rows="3" maxlength="600"></textarea>
+<input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+<small>Formspree processes your application for Walnut Interactive so we can review your channel and contact you. Don’t submit payment details or passwords.</small>
+<button type="submit">Submit application</button></fieldset>
+<p id="status" role="status" tabindex="-1">Applications are currently closed.</p>
+</form></div></main>
+<footer><div class="wrap">Walnut Interactive LLC · Minnesota <a href="mailto:contact@walnutinteractive.com">contact@walnutinteractive.com</a></div></footer>
+<script>
+const formId="REPLACE_WITH_FORM_ID";
+const form=document.getElementById("apply"), fields=document.getElementById("fields"), notice=document.getElementById("status");
+if (/^[a-zA-Z0-9]+$/.test(formId)) {
+ form.action="https://formspree.io/f/"+formId;
+ fields.disabled=false;
+ notice.textContent="";
+ form.onsubmit=async event=>{
+  event.preventDefault();
+  if(fields.disabled)return;
+  const data=new FormData(form);
+  fields.disabled=true;
+  notice.textContent="Sending…";
+  try{
+   const response=await fetch(form.action,{method:"POST",body:data,headers:{Accept:"application/json"}});
+   if(!response.ok)throw Error();
+   fields.hidden=true;
+   form.reset();
+   notice.textContent="Thanks! Your application was submitted. Cody will review your channel and contact you by email. This isn’t approval yet.";
+  }catch{
+   fields.disabled=false;
+   notice.textContent="We couldn’t confirm delivery. Your entries are still here. Try again or contact contact@walnutinteractive.com.";
+  }
+  notice.focus();
+ };
+}
+</script></html>
